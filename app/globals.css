@@ -1,42 +1,70 @@
 @import "tailwindcss";
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+:root {
+  --background: #fbf8f1;
+  --foreground: #17120e;
 }
 
 @theme {
-  /* Wisdomly: amber accent */
+  --font-serif: var(--font-playfair), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-dm-mono), ui-monospace, SFMono-Regular, monospace;
+
+  /* Warm editorial ivory & parchment surface scale */
+  --color-ivory-50: #fdfcf9;
+  --color-ivory-100: #fbf8f1;
+  --color-ivory-200: #f5eedc;
+  --color-ivory-300: #eae1cb;
+  --color-ivory-400: #ddd0b3;
+  --color-ivory-500: #c7b796;
+
+  /* Warm amber & muted gold */
   --color-brand-50: #fffbeb;
   --color-brand-100: #fef3c7;
   --color-brand-200: #fde68a;
   --color-brand-300: #fcd34d;
   --color-brand-400: #fbbf24;
-  --color-brand-500: #f59e0b;
-  --color-brand-600: #d97706;
-  --color-brand-700: #b45309;
-  --color-brand-800: #92400e;
-  --color-brand-900: #78350f;
-  --color-brand-950: #451a03;
+  --color-brand-500: #d97706;
+  --color-brand-600: #b45309;
+  --color-brand-700: #92400e;
+  --color-brand-800: #78350f;
+  --color-brand-900: #451a03;
+  --color-gold-500: #c48b28;
+  --color-gold-600: #a36f17;
 
-  /* Wisdomly: navy neutrals (used for hero/CTA backgrounds via ink-* classes) */
-  --color-ink-50: #f0f4fa;
-  --color-ink-100: #d9e2ef;
-  --color-ink-200: #b6c3d8;
-  --color-ink-300: #7f92b0;
+  /* Charcoal, warm dark brown & deep editorial ink */
+  --color-espresso-950: #17120e;
+  --color-espresso-900: #231b15;
+  --color-espresso-800: #332720;
+  --color-espresso-700: #4c3d33;
+  --color-espresso-600: #6b5b4e;
+  --color-espresso-500: #877668;
+  --color-espresso-400: #a8998a;
+
+  /* Wisdomly Android app ink scale */
+  --color-ink-50: #f4f6fa;
+  --color-ink-100: #e3e8f2;
+  --color-ink-200: #c6d0e4;
   --color-ink-400: #4a5e82;
-  --color-ink-500: #263a63;
-  --color-ink-600: #1c2c4d;
   --color-ink-700: #142140;
   --color-ink-800: #0d1830;
   --color-ink-900: #070f22;
-  --color-ink-950: #030716;
+  --color-ink-950: #040914;
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   color: var(--foreground);
   background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-dm-sans), system-ui, -apple-system, sans-serif;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: #fde68a;
+  color: #17120e;
 }

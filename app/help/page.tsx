@@ -1,59 +1,81 @@
-"use client";
-
+import type { Metadata } from "next";
+import Link from "next/link";
+import { HelpCircle, Compass, Mail, ArrowRight } from "lucide-react";
 import { PageHeader } from "@/components/layout/PageHeader";
 import { Footer } from "@/components/landing/Footer";
-import { HelpCircle, Sparkles, Share2 } from "lucide-react";
-import Link from "next/link";
 
-export default function Help() {
-  const categories = [
-    {
-      icon: <Sparkles size={24} />,
-      title: "Finding Wisdom",
-      description: "How to receive your daily quote and use the app.",
-      href: "#"
-    },
-    {
-      icon: <Share2 size={24} />,
-      title: "Sharing Quotes",
-      description: "How to share quotes with your friends and family.",
-      href: "#"
-    },
-    {
-      icon: <HelpCircle size={24} />,
-      title: "Troubleshooting",
-      description: "Common issues and how to resolve them.",
-      href: "#"
-    }
-  ];
+export const metadata: Metadata = {
+  title: "Help Center",
+  description:
+    "Find guides, frequently asked questions, and direct support for Wisdomly.",
+};
 
+const HELP_ROUTES = [
+  {
+    icon: Compass,
+    title: "How Wisdomly Works",
+    description:
+      "Walk through discovering quotations, saving favourites locally, and sharing with attribution.",
+    href: "/how-it-works",
+    cta: "Read Walkthrough",
+  },
+  {
+    icon: HelpCircle,
+    title: "Frequently Asked Questions",
+    description:
+      "Answers covering offline reading, privacy, Google Play availability, and zero-account design.",
+    href: "/faq",
+    cta: "Browse FAQs",
+  },
+  {
+    icon: Mail,
+    title: "Contact Support",
+    description:
+      "Need direct assistance or want to share feedback? Write to hello@wisdomly.top.",
+    href: "/contact",
+    cta: "Contact Team",
+  },
+];
+
+export default function HelpPage() {
   return (
-    <main className="min-h-screen bg-white dark:bg-zinc-950">
+    <main className="min-h-screen bg-ivory-100 text-espresso-950">
       <PageHeader
-        title="Help Center"
-        description="Find answers, guides, and support for Wisdomly."
+        eyebrow="Support"
+        breadcrumb="Help Center"
+        title="How can we help?"
+        description="Explore guides, common questions, or reach our team directly."
       />
 
-      <section className="py-20">
-        <div className="container mx-auto px-4 md:px-6">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-            {categories.map((category, index) => (
-              <Link
-                href={category.href}
-                key={index}
-                className="group p-8 rounded-3xl bg-zinc-50 dark:bg-zinc-900/50 border border-zinc-100 dark:border-zinc-800 hover:border-brand-200 dark:hover:border-brand-800 transition-all hover:shadow-xl hover:shadow-brand-500/5"
-              >
-                <div className="w-12 h-12 rounded-2xl bg-white dark:bg-zinc-800 flex items-center justify-center text-brand-600 dark:text-brand-400 mb-6 group-hover:scale-110 transition-transform duration-300 shadow-sm">
-                  {category.icon}
-                </div>
-                <h3 className="text-xl font-bold text-zinc-900 dark:text-white mb-3">
-                  {category.title}
-                </h3>
-                <p className="text-zinc-500 dark:text-zinc-400 font-medium font-sans">
-                  {category.description}
-                </p>
-              </Link>
-            ))}
+      <section className="py-16 md:py-24">
+        <div className="container mx-auto px-4 md:px-6 lg:px-8">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {HELP_ROUTES.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className="bg-ivory-50 border border-ivory-300 hover:border-brand-500 rounded-md p-8 flex flex-col justify-between gap-6 transition-colors group"
+                >
+                  <div className="space-y-4">
+                    <div className="w-10 h-10 rounded-md bg-ivory-200 border border-ivory-300 flex items-center justify-center text-brand-600 group-hover:bg-ink-800 group-hover:text-brand-400 transition-colors">
+                      <Icon size={18} />
+                    </div>
+                    <h2 className="font-serif text-2xl font-bold text-espresso-950">
+                      {item.title}
+                    </h2>
+                    <p className="text-sm text-espresso-600 leading-relaxed">
+                      {item.description}
+                    </p>
+                  </div>
+                  <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-espresso-950 group-hover:text-brand-600">
+                    <span>{item.cta}</span>
+                    <ArrowRight size={14} />
+                  </span>
+                </Link>
+              );
+            })}
           </div>
         </div>
       </section>

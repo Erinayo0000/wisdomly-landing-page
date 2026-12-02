@@ -1,73 +1,97 @@
 "use client";
 
-import { motion } from "framer-motion";
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
   AccordionItem,
-  AccordionTrigger
+  AccordionTrigger,
 } from "@/components/ui/accordion";
 
-const FAQS = [
+const HOMEPAGE_FAQS = [
   {
-    question: "Do I need to create an account?",
-    answer: "No. Wisdomly works instantly without any signup. Just open the app and get inspired."
+    question: "Do I need to create an account to use Wisdomly?",
+    answer:
+      "No. Wisdomly requires no sign-up, login, or personal profile. Open the app after downloading and begin reading immediately.",
   },
   {
-    question: "Is it free to use?",
-    answer: "Yes, Wisdomly is completely free to download and use."
+    question: "Is Wisdomly free to download and use?",
+    answer:
+      "Yes. Wisdomly is completely free on Google Play with no advertisements and no active paid subscriptions.",
   },
   {
-    question: "Can I share the quotes?",
-    answer: "Absolutely! There's a share button that lets you easily send quotes to friends or post them on social media."
+    question: "Does Wisdomly work offline?",
+    answer:
+      "Yes. The quotation collection and your saved Collected Wisdom favourites are stored directly on your device, so the app works reliably offline.",
   },
   {
-    question: "Is my data private?",
-    answer: "Yes. We don't track your behavior, collect personal data, or store your history. Everything is private."
+    question: "How do I save and share my favourite quotes?",
+    answer:
+      "Tap the bookmark icon below any quotation to add it to your Collected Wisdom shelf, or tap the share icon to send the quote and its author attribution through your device share sheet.",
   },
   {
-    question: "Does it work offline?",
-    answer: "Yes! Wisdomly works perfectly even without an internet connection."
-  }
+    question: "How does Wisdomly handle privacy?",
+    answer:
+      "The Wisdomly Android app does not collect personal data, require accounts, or track your reading activity. Saved favourites remain locally on your device.",
+  },
 ];
 
 export function FAQ() {
   return (
-    <section id="faq" className="py-24 bg-white dark:bg-zinc-950">
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-5xl font-black text-zinc-900 dark:text-white mb-6 tracking-tight">
-            Frequently Asked <span className="text-brand-500">Questions</span>
-          </h2>
-          <p className="text-lg text-zinc-600 dark:text-zinc-400 font-medium font-sans">
-            Everything you need to know about Wisdomly.
-          </p>
-        </div>
+    <section id="faq" className="py-24 md:py-32 bg-ivory-100">
+      <div className="container mx-auto px-4 md:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12">
+          <div className="lg:col-span-4 space-y-5">
+            <div className="flex items-center gap-3">
+              <span className="w-6 h-px bg-brand-500" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-600 font-medium">
+                Common Questions
+              </span>
+            </div>
 
-        <div className="max-w-3xl mx-auto">
-          <Accordion type="single" collapsible className="w-full space-y-4">
-            {FAQS.map((faq, index) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 10 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.3, delay: index * 0.1 }}
+            <h2 className="font-serif text-3xl md:text-5xl font-bold text-espresso-950 tracking-tight leading-[1.1]">
+              Answers, clearly stated.
+            </h2>
+
+            <p className="text-base text-espresso-600 leading-relaxed">
+              Everything you might want to know about reading offline, saving
+              quotations, sharing, and privacy.
+            </p>
+
+            <div className="pt-2">
+              <Link
+                href="/faq"
+                className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.14em] text-espresso-950 border-b border-espresso-950 pb-1 hover:text-brand-600 hover:border-brand-600 transition-colors"
               >
+                <span>View All FAQs</span>
+                <ArrowRight size={14} />
+              </Link>
+            </div>
+          </div>
+
+          <div className="lg:col-span-8">
+            <Accordion
+              type="single"
+              collapsible
+              className="w-full border-t border-ivory-300"
+            >
+              {HOMEPAGE_FAQS.map((faq, index) => (
                 <AccordionItem
+                  key={faq.question}
                   value={`item-${index}`}
-                  className="border border-zinc-200 dark:border-zinc-800 rounded-2xl px-6 bg-zinc-50/50 dark:bg-zinc-900/10 overflow-hidden"
+                  className="border-b border-ivory-300"
                 >
-                  <AccordionTrigger className="hover:no-underline py-6 text-lg font-bold text-zinc-900 dark:text-white text-left tracking-tight">
+                  <AccordionTrigger className="font-serif text-lg md:text-xl font-semibold text-espresso-950 hover:text-brand-600 py-6">
                     {faq.question}
                   </AccordionTrigger>
-                  <AccordionContent className="text-zinc-600 dark:text-zinc-400 text-md font-medium leading-relaxed pb-6 font-sans">
+                  <AccordionContent className="text-sm md:text-base text-espresso-600 leading-relaxed pb-6 pr-6">
                     {faq.answer}
                   </AccordionContent>
                 </AccordionItem>
-              </motion.div>
-            ))}
-          </Accordion>
+              ))}
+            </Accordion>
+          </div>
         </div>
       </div>
     </section>

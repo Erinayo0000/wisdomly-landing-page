@@ -1,126 +1,183 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import Image from "next/image";
 import { motion } from "framer-motion";
-import { Sparkles, ArrowRight, Quote, Share2 } from "lucide-react";
-import { StoreButtons } from "@/components/landing/StoreButtons";
+import { ArrowRight, ArrowUpRight, RotateCw } from "lucide-react";
+import { EDITORIAL_IMAGES, WISDOM_QUOTES } from "@/lib/wisdom-data";
 
 export function Hero() {
-  const [isProcessing, setIsProcessing] = useState(false);
-  const [quote, setQuote] = useState<null | string>(null);
+  const [quoteIndex, setQuoteIndex] = useState(0);
+  const current = WISDOM_QUOTES[quoteIndex];
 
-  const handleInspire = () => {
-    setIsProcessing(true);
-    setQuote(null);
-
-    setTimeout(() => {
-      setQuote("The only true wisdom is in knowing you know nothing. - Socrates");
-      setIsProcessing(false);
-    }, 1000);
+  const nextQuote = () => {
+    setQuoteIndex((prev) => (prev + 1) % 6);
   };
 
   return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-32 overflow-hidden bg-white dark:bg-zinc-950">
-      {/* Background decoration */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-full h-full -z-10 overflow-hidden pointer-events-none">
-        <div className="absolute top-[-10%] left-[-10%] w-[50%] h-[50%] bg-brand-400/15 blur-[120px] rounded-full mix-blend-multiply dark:mix-blend-normal" />
-        <div className="absolute bottom-[10%] right-[-10%] w-[50%] h-[50%] bg-ink-500/20 blur-[120px] rounded-full mix-blend-multiply dark:mix-blend-normal" />
-      </div>
+    <section className="relative pt-28 pb-20 md:pt-36 md:pb-28 bg-ivory-100 overflow-hidden">
+      <div className="container mx-auto px-4 md:px-6 lg:px-8">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+          {/* Left Editorial Column */}
+          <div className="lg:col-span-7 space-y-8">
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.45 }}
+              className="flex items-center gap-3"
+            >
+              <span className="w-8 h-px bg-brand-500" />
+              <span className="font-mono text-[11px] uppercase tracking-[0.22em] text-brand-600 font-medium">
+                Digital Wisdom Companion · Est. 2026
+              </span>
+            </motion.div>
 
-      <div className="container mx-auto px-4 md:px-6">
-        <div className="text-center max-w-4xl mx-auto mb-16">
+            <motion.h1
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.06 }}
+              className="font-serif text-5xl sm:text-6xl lg:text-[4.25rem] font-bold text-espresso-950 tracking-[-0.02em] leading-[1.04]"
+            >
+              Timeless wisdom.
+              <br />
+              <span className="italic font-medium text-brand-600">
+                One quote at a time.
+              </span>
+            </motion.h1>
+
+            <motion.p
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.12 }}
+              className="text-lg md:text-xl text-espresso-600 leading-relaxed max-w-xl"
+            >
+              Discover meaningful words from great thinkers, find inspiration in
+              everyday moments and keep the wisdom that speaks to you.
+            </motion.p>
+
+            {/* Primary & Secondary CTAs */}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.5, delay: 0.18 }}
+              className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2"
+            >
+              <Link
+                href="/explore"
+                className="inline-flex items-center justify-center gap-2.5 px-7 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-ivory-100 bg-ink-800 hover:bg-espresso-950 rounded-md transition-colors"
+              >
+                <span>Explore Wisdom</span>
+                <ArrowRight size={15} className="text-brand-400" />
+              </Link>
+
+              <Link
+                href="/download"
+                className="inline-flex items-center justify-center gap-2 px-7 py-4 text-xs font-semibold uppercase tracking-[0.14em] text-espresso-950 bg-ivory-200 hover:bg-ivory-300 border border-ivory-400 rounded-md transition-colors"
+              >
+                <span>Download the App</span>
+                <ArrowUpRight size={15} className="text-brand-600" />
+              </Link>
+            </motion.div>
+
+            {/* Editorial Metadata Strip */}
+            <motion.div
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              transition={{ duration: 0.5, delay: 0.25 }}
+              className="pt-6 border-t border-ivory-300 flex flex-wrap items-center gap-x-8 gap-y-3 text-xs text-espresso-600"
+            >
+              <div className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-500" />
+                <span>Free on Google Play</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-500" />
+                <span>100% Offline Library</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="w-1.5 h-1.5 rounded-full bg-brand-500" />
+                <span>No Accounts · No Ads</span>
+              </div>
+            </motion.div>
+          </div>
+
+          {/* Right Editorial Composition */}
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
-            className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-50 dark:bg-brand-950/30 border border-brand-100 dark:border-brand-900/50 mb-6"
+            transition={{ duration: 0.6, delay: 0.15 }}
+            className="lg:col-span-5 relative"
           >
-            <Sparkles size={14} className="text-brand-600 dark:text-brand-400" />
-            <span className="text-xs font-bold text-brand-700 dark:text-brand-300 uppercase tracking-wider">
-              Daily Wisdom
-            </span>
-          </motion.div>
+            <div className="relative border border-ivory-400 bg-ivory-200 p-3 rounded-lg shadow-[0_24px_60px_-20px_rgba(23,18,14,0.14)]">
+              {/* Background Editorial Photograph */}
+              <div className="relative h-56 sm:h-64 w-full overflow-hidden rounded">
+                <Image
+                  src={EDITORIAL_IMAGES.libraryHero}
+                  alt="Quiet classical library shelves representing timeless wisdom"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 42vw"
+                  className="object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-espresso-950/75 via-espresso-950/20 to-transparent" />
+                <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between text-ivory-100">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em]">
+                    Curated Folio
+                  </span>
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-300">
+                    {current.folio}
+                  </span>
+                </div>
+              </div>
 
-          <motion.h1
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.1 }}
-            className="text-5xl md:text-7xl font-black text-ink-900 dark:text-white mb-6 tracking-tight leading-[1.1]"
-          >
-            Timeless wisdom. <br className="hidden md:block" />
-            <span className="text-brand-500">One quote at a time.</span>
-          </motion.h1>
+              {/* Paper Quote Folio Card matching the Android App */}
+              <div className="mt-3 bg-[#F5EEDC] border border-ivory-400 rounded p-6 sm:p-8 text-ink-800">
+                <div className="flex items-center justify-between gap-2 mb-5">
+                  <span className="font-mono text-[10px] uppercase tracking-[0.2em] text-brand-600 font-semibold">
+                    {current.topic}
+                  </span>
+                  <button
+                    type="button"
+                    onClick={nextQuote}
+                    className="inline-flex items-center gap-1.5 text-[11px] font-mono uppercase tracking-[0.14em] text-ink-400 hover:text-ink-800 transition-colors"
+                  >
+                    <RotateCw size={12} />
+                    <span>Next Quote</span>
+                  </button>
+                </div>
 
-          <motion.p
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-xl text-zinc-600 dark:text-zinc-400 max-w-2xl mx-auto font-medium"
-          >
-            Wisdomly hands you hand-picked wisdom in short, memorable quotes. No noise, no tracking — just words worth keeping.
-          </motion.p>
+                <div className="flex gap-4 items-stretch min-h-[112px]">
+                  <div className="w-[2px] bg-brand-500 shrink-0" />
+                  <p className="font-serif italic text-xl sm:text-2xl leading-snug text-ink-800">
+                    “{current.text}”
+                  </p>
+                </div>
 
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.25 }}
-            className="mt-8"
-          >
-            <StoreButtons />
+                <div className="mt-6 pt-4 border-t border-ink-800/12 flex items-center justify-between gap-4">
+                  <div className="flex items-center gap-3">
+                    <span className="w-6 h-px bg-ink-800" />
+                    <div>
+                      <p className="text-xs font-bold uppercase tracking-[0.18em] text-ink-800">
+                        {current.author}
+                      </p>
+                      <p className="text-[11px] text-ink-400">
+                        {current.authorRole}
+                      </p>
+                    </div>
+                  </div>
+
+                  <Link
+                    href="/explore"
+                    className="text-xs font-semibold text-brand-600 hover:text-brand-700 shrink-0"
+                  >
+                    Read more →
+                  </Link>
+                </div>
+              </div>
+            </div>
           </motion.div>
         </div>
-
-        {/* Interactive Demo Widget */}
-        <motion.div
-          initial={{ opacity: 0, y: 40 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ delay: 0.3 }}
-          id="demo"
-          className="max-w-xl mx-auto bg-white dark:bg-ink-900 rounded-3xl border border-ink-100 dark:border-ink-800 shadow-2xl shadow-ink-900/10 overflow-hidden"
-        >
-          <div className="p-6 md:p-10 flex flex-col items-center text-center min-h-[300px] justify-center">
-            
-            {quote ? (
-              <motion.div
-                initial={{ opacity: 0, scale: 0.9 }}
-                animate={{ opacity: 1, scale: 1 }}
-                className="mb-8"
-              >
-                <Quote size={40} className="text-brand-500 mx-auto mb-6 opacity-60" />
-                <p className="text-2xl md:text-3xl font-bold text-ink-800 dark:text-zinc-100 mb-4 font-serif leading-tight">
-                  "{quote.split(' - ')[0]}"
-                </p>
-                <p className="text-ink-500 dark:text-ink-200 font-medium">— {quote.split(' - ')[1]}</p>
-              </motion.div>
-            ) : (
-              <div className="mb-8 py-10">
-                <p className="text-ink-400 text-lg">Tap below for a piece of wisdom…</p>
-              </div>
-            )}
-
-            <div className="flex gap-4">
-              <button
-                onClick={handleInspire}
-                disabled={isProcessing}
-                className="inline-flex items-center justify-center px-8 py-4 text-lg font-bold text-white bg-ink-900 dark:bg-brand-400 dark:text-ink-950 rounded-2xl hover:scale-105 active:scale-95 transition-all disabled:opacity-50 disabled:cursor-not-allowed shadow-xl shadow-ink-900/20"
-              >
-                {isProcessing ? (
-                  <span className="animate-pulse">Finding wisdom…</span>
-                ) : (
-                  <>
-                    <Sparkles size={20} className="mr-2" />
-                    Give Me Wisdom
-                  </>
-                )}
-              </button>
-              
-              {quote && (
-                <button className="inline-flex items-center justify-center p-4 text-zinc-600 bg-zinc-100 dark:bg-zinc-800 dark:text-zinc-300 rounded-2xl hover:bg-zinc-200 dark:hover:bg-zinc-700 transition-colors">
-                  <Share2 size={24} />
-                </button>
-              )}
-            </div>
-          </div>
-        </motion.div>
       </div>
     </section>
   );
